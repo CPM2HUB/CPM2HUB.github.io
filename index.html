@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CPM2 Hub</title>
+<meta name="description" content="Unofficial fan guide for Car Parking Multiplayer 2.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap bar">
+  <a class="logo" href="#">CPM2 Hub</a><select id="lang" aria-label="Language"><option value="en">English</option><option value="tr">Türkçe</option><option value="de">Deutsch</option><option value="ar">العربية</option></select>
+  <nav class="nav"><a href="#baslangic" data-t="start"></a><a href="#araclar" data-t="cars"></a><a href="#modifiye" data-t="tune"></a><a href="#guncellemeler" data-t="news"></a><a href="#guvenlik" data-t="safe"></a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <h1>CPM2 Hub</h1>
+  <p data-t="lead"></p>
+  <div class="searchbox"><input type="text" id="q" placeholder="Araç ara" aria-label="Araç ara"></div>
+</div></div>
+
+<main class="wrap">
+  <section id="baslangic" class="article"><h2 data-t="start"></h2><p data-t="startP"></p></section>
+  <div id="araclar"><h2 data-t="cars"></h2><p class="help" id="bos"></p><div class="grid" id="cars"></div></div>
+  <section id="modifiye" class="article"><h2 data-t="tune"></h2>
+    <details open><summary>Drift</summary><p data-t="drift"></p></details>
+    <details><summary>Drag</summary><p data-t="drag"></p></details>
+    <details><summary data-t="suspT"></summary><p data-t="susp"></p></details></section>
+  <section id="guncellemeler" class="article"><h2 data-t="news"></h2><p id="news"></p></section>
+  <section id="guvenlik" class="article"><h2 data-t="safe"></h2>
+    <details open><summary data-t="q1"></summary><p data-t="a1"></p></details>
+    <details><summary data-t="q2"></summary><p data-t="a2"></p></details>
+    <details><summary data-t="q3"></summary><p data-t="a3"></p></details></section>
+</main>
+
+<footer class="site-footer"><div class="wrap" data-t="foot"></div></footer>
+
+<script src="js/icerik.js"></script>
+<script src="js/dil.js"></script>
+<script>
+const list = document.getElementById("cars"), q = document.getElementById("q"), sel = document.getElementById("lang");
+let lang = "en";
+try { const saved = localStorage.getItem("hub-lang"); if (T[saved]) lang = saved; } catch (e) {}
+const metin = v => typeof v === "string" ? v : v[lang] || v.en;
+function el(tag, cls, text) { const n = document.createElement(tag); n.className = cls; n.textContent = text; return n; }
+function draw() {
+  const s = q.value.trim().toLowerCase();
+  const found = ARACLAR.filter(a => a.ad.toLowerCase().includes(s));
+  list.replaceChildren(...found.map(a => {
+    const card = el("div", "card", ""), info = el("div", "info", "");
+    info.append(el("h3", "", a.ad), el("p", "meta", a.sinif), el("p", "price", a.fiyat), el("p", "meta", metin(a.not)));
+    card.append(info); return card;
+  }));
+  document.getElementById("bos").textContent = found.length ? "" : ARACLAR.length ? T[lang].none : T[lang].soon;
+}
+function uygula() {
+  document.documentElement.lang = sel.value = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.title = T[lang].title;
+  document.querySelectorAll("[data-t]").forEach(n => n.textContent = T[lang][n.dataset.t]);
+  q.placeholder = T[lang].search; q.setAttribute("aria-label", T[lang].search);
+  document.querySelector("nav").setAttribute("aria-label", T[lang].menu);
+  document.getElementById("news").textContent = metin(GUNCELLEME);
+  draw();
+}
+sel.onchange = () => { lang = sel.value; try { localStorage.setItem("hub-lang", lang); } catch (e) {} uygula(); };
+q.oninput = draw; uygula();
+</script>
+</body>
+</html>
