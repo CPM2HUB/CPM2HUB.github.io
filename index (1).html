@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CPM2 Hub</title>
+<meta name="description" content="Unofficial fan guide for Car Parking Multiplayer 2.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--fg:#fff;--muted:#a3a3a3;--card:#111;--line:#262626}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,sans-serif}
+h1,h2{line-height:1.2;margin:0 0 16px}
+h2{font-size:28px;text-align:center}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.site-header{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.bar{display:flex;flex-direction:column;align-items:center;padding-block:14px 6px}
+.logo{font-weight:700;font-size:26px}
+.nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 24px;padding-top:6px}
+.nav a{padding:8px 0;font-size:14px}
+.hero{min-height:440px;display:flex;align-items:flex-end;text-align:center;background:linear-gradient(transparent 40%,#000),repeating-linear-gradient(115deg,#0d0d0d 0 60px,#1a1a1a 60px 120px)}
+.hero .wrap{width:100%;padding-block:56px}
+.hero h1{font-size:clamp(38px,8vw,72px)}
+.hero p{color:var(--muted);margin:0 0 24px}
+input{font:inherit;color:var(--fg);background:var(--card);border:1px solid #555;border-radius:4px;min-height:48px;padding:0 16px;width:100%;max-width:420px}
+main{display:flex;flex-direction:column;gap:72px;padding-block:56px}
+.article{width:100%;max-width:720px;margin:0 auto}
+.article>p{text-align:center}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:600}
+.help{text-align:center;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.card{background:var(--card);border-radius:6px}
+.info{padding:20px}
+.info h3{margin:0;font-size:18px}
+.meta{margin:4px 0;color:var(--muted);font-size:14px}
+.price{margin:4px 0;font-weight:700}
+.site-footer{border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:14px;padding:32px 0}
+section[id],div[id]{scroll-margin-top:120px}
+html{scroll-behavior:smooth}
+select{font:inherit;font-size:14px;color:var(--fg);background:var(--card);border:1px solid #555;border-radius:4px;min-height:40px;padding:0 8px;margin-top:6px}
+#lang{display:flex;gap:2px;margin-top:10px;padding:4px;border-radius:99px;background:#111;border:1px solid #2a2a2a;direction:ltr}
+#lang button{font:600 13px Inter,system-ui,sans-serif;min-width:48px;height:36px;border:0;border-radius:99px;background:none;color:#a3a3a3;cursor:pointer;transition:background .2s,color .2s}
+#lang button:hover{color:#fff}
+#lang button[aria-pressed="true"]{background:#fff;color:#000}
+.foto{aspect-ratio:4/3;background:#1a1a1a;overflow:hidden}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+a.card{display:block;overflow:hidden}
+.card h3{margin:0;padding:14px;text-align:center;font-size:17px}
+#detay{display:none;max-width:720px;padding-block:32px 56px}
+#detay .foto{border-radius:8px;margin:16px 0 24px}
+.geri{color:#a3a3a3}
+.detayda #detay{display:block}
+.detayda main,.detayda .hero{display:none}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="wrap bar">
+  <a class="logo" href="#">CPM2 Hub</a><div id="lang" role="group" aria-label="Language"><button type="button" data-l="en" lang="en" aria-label="English" title="English">EN</button><button type="button" data-l="tr" lang="tr" aria-label="Türkçe" title="Türkçe">TR</button><button type="button" data-l="de" lang="de" aria-label="Deutsch" title="Deutsch">DE</button><button type="button" data-l="ar" lang="ar" aria-label="العربية" title="العربية">ع</button></div>
+  <nav class="nav"><a href="#baslangic" data-t="start"></a><a href="#araclar" data-t="cars"></a><a href="#modifiye" data-t="tune"></a><a href="#guncellemeler" data-t="news"></a><a href="#guvenlik" data-t="safe"></a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <h1>CPM2 Hub</h1>
+  <p data-t="lead"></p>
+  <div class="searchbox"><input type="text" id="q" placeholder="Araç ara" aria-label="Araç ara"></div>
+</div></div>
+
+<article id="detay" class="wrap"></article>
+<main class="wrap">
+  <section id="baslangic" class="article"><h2 data-t="start"></h2><p data-t="startP"></p></section>
+  <div id="araclar"><h2 data-t="cars"></h2><p class="help" id="bos"></p><div class="grid" id="cars"></div></div>
+  <section id="modifiye" class="article"><h2 data-t="tune"></h2>
+    <details open><summary>Drift</summary><p data-t="drift"></p></details>
+    <details><summary>Drag</summary><p data-t="drag"></p></details>
+    <details><summary data-t="suspT"></summary><p data-t="susp"></p></details></section>
+  <section id="guncellemeler" class="article"><h2 data-t="news"></h2><p id="news"></p></section>
+  <section id="guvenlik" class="article"><h2 data-t="safe"></h2>
+    <details open><summary data-t="q1"></summary><p data-t="a1"></p></details>
+    <details><summary data-t="q2"></summary><p data-t="a2"></p></details>
+    <details><summary data-t="q3"></summary><p data-t="a3"></p></details></section>
+</main>
+
+<footer class="site-footer"><div class="wrap" data-t="foot"></div></footer>
+
+<script>
+// Araç eklemek için örnek satırın başındaki // işaretini kaldır. Her araç bir satır, sonunda virgül.
+const ARACLAR = [
+  // Her araba için bir blok. foto: GitHub'a yüklediğin resmin adı (büyük/küçük harf aynı olmalı).
+  { ad: "Example Car", foto: "araba1.jpg", sinif: "Coupe", fiyat: "Price",
+    aciklama: { en: "Write the description here.", tr: "Açıklamayı buraya yaz.", de: "Beschreibung hier.", ar: "اكتب الوصف هنا." } },
+];
+const GUNCELLEME = { en: "Update notes will be posted here.", tr: "Sürüm notları burada paylaşılacak.", de: "Hier erscheinen die Update-Infos.", ar: "ستُنشر ملاحظات التحديثات هنا." };
+</script>
+<script>
+const T = {
+en:{back:"Back to cars",title:"CPM2 Hub | Guide",menu:"Main menu",start:"Getting started",cars:"Cars",tune:"Tuning",news:"Updates",safe:"Safety",lead:"Beginner tips, car info, tuning basics and account safety for Car Parking Multiplayer 2.",search:"Search cars",
+startP:"Set up the controls and camera first. Don't spend your first money on mods right away; try racing, drifting and city driving, then pick a car that suits you.",
+drift:"Drifting is usually easier with rear-wheel drive. Change one setting at a time and test it on the same corner.",drag:"A good launch and the right gearing matter most. If the tyres spin, launch more gently.",suspT:"Suspension",susp:"A low, stiff setup feels stable on smooth roads. Try a higher, softer one on rough ground.",
+q1:"How do I protect my account?",a1:"Never share your password or reuse it elsewhere. Avoid links and apps that promise free money.",q2:"Can I buy cars or accounts with real money?",a2:"We advise against it. You can be scammed, and breaking the game rules can cost you your account.",q3:"Is this an official site?",a3:"No. CPM2 Hub is an unofficial fan project, not connected to the game's developer.",foot:"Unofficial fan project.",none:"No car found.",soon:"Car info coming soon."},
+tr:{back:"Araçlara dön",title:"CPM2 Hub | Rehber",menu:"Ana menü",start:"Başlangıç",cars:"Araçlar",tune:"Modifiye",news:"Güncellemeler",safe:"Güvenlik",lead:"Car Parking Multiplayer 2 için başlangıç ipuçları, araç bilgileri, ayar mantığı ve hesap güvenliği.",search:"Araç ara",
+startP:"Önce kontrolleri ve kamerayı ayarla. İlk paranı hemen modifiyeye yatırma; yarış, drift ve şehir içi sürüşü dene, sonra sana uyan aracı seç.",
+drift:"Drift genelde arkadan çekişle daha kolaydır. Ayarları tek tek değiştir ve aynı virajda dene.",drag:"En önemlisi iyi kalkış ve doğru vites oranıdır. Lastikler patinaj yapıyorsa kalkışı yumuşat.",suspT:"Süspansiyon",susp:"Alçak ve sert ayar düz yolda dengeli hissettirir. Bozuk zeminde daha yüksek ve yumuşak ayar dene.",
+q1:"Hesabımı nasıl korurum?",a1:"Şifreni kimseyle paylaşma, başka yerde de kullanma. Bedava para vadeden link ve uygulamalardan uzak dur.",q2:"Gerçek parayla araç veya hesap alınır mı?",a2:"Önermiyoruz. Dolandırılabilirsin ve oyun kurallarını çiğnemek hesabını kaybettirebilir.",q3:"Bu resmi bir site mi?",a3:"Hayır. CPM2 Hub resmi olmayan bir hayran projesidir, oyunun yapımcısıyla bağlantısı yoktur.",foot:"Resmi olmayan hayran projesi.",none:"Araç bulunamadı.",soon:"Araç bilgileri yakında eklenecek."},
+de:{back:"Zurück zu den Autos",title:"CPM2 Hub | Guide",menu:"Hauptmenü",start:"Einstieg",cars:"Autos",tune:"Tuning",news:"Updates",safe:"Sicherheit",lead:"Einsteigertipps, Autoinfos, Tuning-Grundlagen und Kontosicherheit für Car Parking Multiplayer 2.",search:"Auto suchen",
+startP:"Stelle zuerst Steuerung und Kamera ein. Gib dein erstes Geld nicht sofort für Tuning aus; probiere Rennen, Driften und Stadtfahrten und wähle dann ein passendes Auto.",
+drift:"Driften ist mit Heckantrieb meist leichter. Ändere immer nur eine Einstellung und teste sie in derselben Kurve.",drag:"Ein guter Start und die richtige Übersetzung zählen am meisten. Drehen die Reifen durch, starte sanfter.",suspT:"Fahrwerk",susp:"Tief und hart wirkt auf glatter Straße stabil. Auf unebenem Boden probiere höher und weicher.",
+q1:"Wie schütze ich mein Konto?",a1:"Teile dein Passwort nie und nutze es nirgendwo sonst. Meide Links und Apps, die Gratisgeld versprechen.",q2:"Kann man Autos oder Konten mit echtem Geld kaufen?",a2:"Wir raten davon ab. Du kannst betrogen werden, und Regelverstöße können dich dein Konto kosten.",q3:"Ist das eine offizielle Seite?",a3:"Nein. CPM2 Hub ist ein inoffizielles Fanprojekt ohne Verbindung zum Entwickler.",foot:"Inoffizielles Fanprojekt.",none:"Kein Auto gefunden.",soon:"Autoinfos folgen bald."},
+ar:{back:"العودة إلى السيارات",title:"CPM2 Hub | الدليل",menu:"القائمة الرئيسية",start:"البداية",cars:"السيارات",tune:"التعديل",news:"التحديثات",safe:"الأمان",lead:"نصائح للمبتدئين ومعلومات السيارات وأساسيات التعديل وأمان الحساب في Car Parking Multiplayer 2.",search:"ابحث عن سيارة",
+startP:"اضبط التحكم والكاميرا أولاً. لا تنفق أول أموالك على التعديلات فوراً؛ جرّب السباق والتفحيط والقيادة في المدينة ثم اختر السيارة المناسبة لك.",
+drift:"التفحيط أسهل عادةً مع الدفع الخلفي. غيّر إعداداً واحداً في كل مرة وجرّبه في المنعطف نفسه.",drag:"الأهم هو انطلاقة جيدة ونسب تروس مناسبة. إذا دارت الإطارات في مكانها فانطلق بهدوء أكثر.",suspT:"نظام التعليق",susp:"الإعداد المنخفض والقاسي ثابت على الطرق الملساء. على الطرق الوعرة جرّب إعداداً أعلى وأنعم.",
+q1:"كيف أحمي حسابي؟",a1:"لا تشارك كلمة مرورك ولا تستخدمها في مكان آخر. تجنّب الروابط والتطبيقات التي تعد بأموال مجانية.",q2:"هل يمكن شراء سيارات أو حسابات بأموال حقيقية؟",a2:"لا ننصح بذلك. قد تتعرض للاحتيال، ومخالفة قوانين اللعبة قد تفقدك حسابك.",q3:"هل هذا موقع رسمي؟",a3:"لا. CPM2 Hub مشروع معجبين غير رسمي ولا علاقة له بمطوّر اللعبة.",foot:"مشروع معجبين غير رسمي.",none:"لم يتم العثور على سيارة.",soon:"معلومات السيارات قريباً."}
+};
+</script>
+<script>
+const list = document.getElementById("cars"), q = document.getElementById("q"), langs = document.querySelectorAll("#lang button");
+let lang = "en";
+try { const saved = localStorage.getItem("hub-lang"); if (T[saved]) lang = saved; } catch (e) {}
+const metin = v => typeof v === "string" ? v : v[lang] || v.en;
+function el(tag, cls, text) { const n = document.createElement(tag); n.className = cls; n.textContent = text; return n; }
+function foto(a) {
+  const box = el("div", "foto", ""), img = document.createElement("img");
+  img.src = a.foto; img.alt = a.ad; img.onerror = () => img.remove();
+  box.append(img); return box;
+}
+function sayfa() {
+  const m = location.hash.match(/^#araba-(\d+)$/), a = m && ARACLAR[m[1]];
+  const d = document.getElementById("detay");
+  document.body.classList.toggle("detayda", !!a);
+  d.replaceChildren();
+  if (!a) return;
+  const geri = el("a", "geri", T[lang].back); geri.href = "#araclar";
+  d.append(geri, foto(a), el("h1", "", a.ad), el("p", "meta", a.sinif), el("p", "price", a.fiyat), el("p", "", metin(a.aciklama || "")));
+  scrollTo(0, 0);
+}
+window.addEventListener("hashchange", () => {
+  const vardi = document.body.classList.contains("detayda");
+  sayfa();
+  if (vardi && !document.body.classList.contains("detayda")) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+});
+function draw() {
+  const s = q.value.trim().toLowerCase();
+  const found = ARACLAR.filter(a => a.ad.toLowerCase().includes(s));
+  list.replaceChildren(...found.map(a => {
+    const card = el("a", "card", "");
+    card.href = "#araba-" + ARACLAR.indexOf(a);
+    card.append(foto(a), el("h3", "", a.ad)); return card;
+  }));
+  document.getElementById("bos").textContent = found.length ? "" : ARACLAR.length ? T[lang].none : T[lang].soon;
+}
+function uygula() {
+  document.documentElement.lang = lang;
+  langs.forEach(b => b.setAttribute("aria-pressed", b.dataset.l === lang));
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.title = T[lang].title;
+  document.querySelectorAll("[data-t]").forEach(n => n.textContent = T[lang][n.dataset.t]);
+  q.placeholder = T[lang].search; q.setAttribute("aria-label", T[lang].search);
+  document.querySelector("nav").setAttribute("aria-label", T[lang].menu);
+  document.getElementById("news").textContent = metin(GUNCELLEME);
+  draw(); sayfa();
+}
+langs.forEach(b => b.onclick = () => { lang = b.dataset.l; try { localStorage.setItem("hub-lang", lang); } catch (e) {} uygula(); });
+q.oninput = draw; uygula();
+</script>
+</body>
+</html>
